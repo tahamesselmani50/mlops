@@ -20,7 +20,7 @@ CLIENT = {
 def test_health():
     reponse = client.get("/health")
     assert reponse.status_code == 200
-    assert reponse.json() == {"status": "ko"}
+    assert reponse.json() == {"status": "ok"}
 
 
 def test_client_a_risque_part():
