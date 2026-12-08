@@ -1,7 +1,8 @@
 FROM python:3.11-slim
+LABEL org.opencontainers.image.source="https://github.com/tahamesselmani50/mlops"
 WORKDIR /app
-COPY requirements.txt .
-RUN pip install -r requirements.txt
+COPY requirements-api.txt .
+RUN pip install -r requirements-api.txt
 COPY app.py .
 COPY model/ model/
 ENV MODEL_URI=model

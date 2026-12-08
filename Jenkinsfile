@@ -10,7 +10,7 @@ pipeline {
         stage('Installer') {
             steps {
                 sh 'python3 -m venv venv'
-                sh 'venv/bin/pip install -r requirements.txt -r requirements-dev.txt'
+                sh 'venv/bin/pip install -r requirements-api.txt -r requirements-dev.txt'
             }
         }
 

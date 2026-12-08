@@ -19,7 +19,7 @@ jobs:
           python-version: "3.11"
           cache: pip
       - name: Installer les bibliothèques
-        run: pip install -r requirements.txt -r requirements-dev.txt
+        run: pip install -r requirements-api.txt -r requirements-dev.txt
       - name: Entraîner le modèle
         run: python entrainer_ci.py
       - name: Lancer les tests
