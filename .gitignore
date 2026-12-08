@@ -4,7 +4,7 @@ __pycache__/
 model.pkl
 model/
 token
-churn_data.csv
 mlruns/
 mlflow.db
 COMMANDES.txt
+.pytest_cache/

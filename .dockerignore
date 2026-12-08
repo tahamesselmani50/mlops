@@ -1,6 +1,5 @@
-mlruns/
-mlflow.db
-__pycache__/
-venv/
-.git/
-*.csv
+**
+!app.py
+!requirements.txt
+!model/
+!model/**
