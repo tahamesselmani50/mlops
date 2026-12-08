@@ -33,7 +33,7 @@ pipeline {
 
         stage('Image Docker') {
             steps {
-                sh 'docker build -t churn-api:$BUILD_NUMBER .'
+                sh 'docker build -t churn-api:$BUILD_TAG .'
             }
         }
 
@@ -48,16 +48,15 @@ pipeline {
                     passwordVariable: 'GH_TOKEN'
                 )]) {
                     sh '''
-                        echo "$GH_TOKEN" | docker login ghcr.io -u "$GH_USER" --password-stdin
+                        set +x
+                        DOCKER_CONFIG=$(mktemp -d)
+                        export DOCKER_CONFIG
+                        trap 'rm -rf -- "$DOCKER_CONFIG"' EXIT
+                        printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GH_USER" --password-stdin
                         IMAGE=ghcr.io/$(echo "$GH_USER" | tr A-Z a-z)/churn-api:jenkins-$BUILD_NUMBER
-                        docker tag churn-api:$BUILD_NUMBER "$IMAGE"
+                        docker tag churn-api:$BUILD_TAG "$IMAGE"
                         docker push "$IMAGE"
                     '''
-                }
-            }
-            post {
-                always {
-                    sh 'docker logout ghcr.io'
                 }
             }
         }
